@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: moviesdjango
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn moviehub.wsgi:application"
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: OMDB_API_KEY
+        value: "689d209d"
+      - key: PYTHON_VERSION
+        value: "3.12.6"
